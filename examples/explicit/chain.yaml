@@ -1,0 +1,40 @@
+seed: peer-chain-1
+quality:
+  mean_bp: 9800
+  scale_bp: 100
+  loadings:
+    a: 1
+    b: 1
+    c: 0.75
+capabilities:
+  a: b
+  b: c
+  c: null
+nodes:
+  A:
+  - kind: request
+    capability: a
+    id: A.a.001
+  - kind: request
+    capability: c
+    id: A.c.001
+  B:
+  - kind: publish
+    capability: a
+    version: B.a.1
+    at_ns: 0
+  C:
+  - kind: publish
+    capability: b
+    version: C.b.1
+    at_ns: 0
+  D:
+  - kind: publish
+    capability: c
+    version: D.c.1
+    at_ns: 450000000
+  E:
+  - kind: publish
+    capability: c
+    version: E.c.1
+    at_ns: 0

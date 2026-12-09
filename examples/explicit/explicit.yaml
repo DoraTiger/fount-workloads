@@ -1,0 +1,3 @@
+mode: explicit
+corpus: chain.yaml
+network: chain-network.yaml

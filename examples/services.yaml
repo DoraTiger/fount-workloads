@@ -1,0 +1,17 @@
+mode: services
+nodes: [p000, p001, p002, p003, p004, p005]
+seed: s01
+tps: 1
+seconds: 4
+services:
+  k000:
+    requires: k002
+    providers: [p001]
+  k001:
+    requires: k002
+    providers: [p005]
+  k002:
+    providers: {count: 2, pool: [p004, p002, p003]}
+demand:
+  - callers: [p000]
+    cycle: [k000, k002, k001, k002]

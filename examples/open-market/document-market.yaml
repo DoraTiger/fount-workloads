@@ -1,0 +1,69 @@
+# One document-processing market; each requires edge names a business input.
+mode: catalogue
+placement: fixed
+seed: documents-01
+nodes: 64
+tps: 32
+seconds: 30
+topology: {edge_count: 232, skew: 0.45}
+demand:
+  max_interests: 3
+  mean_session_seconds: 4
+  component_share: 0.25
+  standalone_share: 0.10
+  # Relative weights for inclusion in a caller's interests. Other entries weigh 1.
+  entry_weights: {document_index: 4, field_completeness: 2, scanned_index: 2}
+quality: {mean_bp: 8200, scale_bp: 850, loading: 0.7}
+versions: {mean_interval_seconds: 120, overlap_seconds: 2, declared_share: 0.6, change_sd_bp: 500}
+# Optional market changes. A capability leaves permanently. Its version
+# updates use the independent schedule above and keep its root demand active.
+# changes:
+#   capabilities: {period_seconds: 20, reserve: 6, add: 1, remove: 1}
+#   demand: {period_seconds: 15, reserve: "20%", add: 2, remove: 2}
+#   quality: {period_seconds: 5, amount: "10%", delta_bp: 500}
+malicious:
+  seed: document-market/roles
+  share_bp: 0             # 100 basis points = 1% of nodes.
+  corrupt_output_bp: 8000 # Each selected node corrupts 80% of its outputs.
+  endorse_allies: true
+
+services:
+  # Searchable invoice archive; native and scanned forms deliver the same
+  # named-field schema. A caller can also request either extractor directly.
+  document_index:       {requires: field_extract, providers: 6}
+  field_completeness:   {requires: field_extract, providers: 5}
+  invoice_register:     {requires: field_extract, providers: 5}
+  field_extract:        {requires: pdf_text, contract: invoice_fields, providers: 11, loading: 0.8}
+  scanned_index:        {requires: scan_fields, providers: 6}
+  scan_field_check:     {requires: scan_fields, providers: 5}
+  scan_fields:          {requires: image_text, contract: invoice_fields, providers: 11, loading: 0.8}
+  fillable_index:       {requires: form_fields, providers: 5}
+  form_fields:          {contract: invoice_fields, providers: 9}
+  searchable_excerpt:   {requires: pdf_text, providers: 5}
+  scanned_excerpt:      {requires: image_text, providers: 5}
+  pdf_text:             {contract: plain_text, providers: 12}
+  image_text:           {requires: page_image, contract: plain_text, providers: 12}
+  page_image:           {providers: 12}
+
+  # Structured line items from a detected table, also usable for table search.
+  invoice_line_export:  {requires: invoice_rows, providers: 5}
+  invoice_amount_check: {requires: invoice_rows, providers: 5}
+  invoice_rows:         {requires: table_cells, contract: item_rows, providers: 8}
+  order_line_export:    {requires: order_rows, providers: 5}
+  order_rows:           {requires: table_cells, contract: item_rows, providers: 8}
+  table_index:          {requires: table_cells, providers: 5}
+  table_cells:          {requires: table_region, providers: 9}
+  table_region:         {requires: page_image, providers: 9}
+
+  # Scholarly document metadata, bibliography and citation exports.
+  citation_index:       {requires: reference_parse, providers: 5}
+  bibliography_export:  {requires: reference_parse, providers: 5}
+  reference_parse:      {requires: reference_list, providers: 8}
+  reference_count:      {requires: reference_list, providers: 4}
+  reference_list:       {requires: layout_tokens, providers: 7}
+  author_index:         {requires: header_parse, providers: 5}
+  metadata_export:      {requires: header_parse, providers: 5}
+  header_parse:         {requires: layout_tokens, providers: 7}
+  layout_tokens:        {providers: 10}
+  metadata_catalog:     {requires: embedded_metadata, providers: 5}
+  embedded_metadata:    {providers: 8}

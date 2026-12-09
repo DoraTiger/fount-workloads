@@ -1,0 +1,21 @@
+mode: graph
+nodes: 8
+seed: two-chains
+tps: 1
+seconds: 4
+
+# Two independent three-capability chains, with two suppliers per capability.
+graph:
+  capabilities: 6
+  roots: 2
+  depth: 2
+  branches: 1
+  shared_downstream: false
+  providers: 2
+
+# Each node requests two capabilities. Give one caller a fixed pair of targets.
+requests:
+  capabilities: 2
+  weights: [3, 1]
+  by_node:
+    p000: {capabilities: [k002, k005], weights: [1, 1]}

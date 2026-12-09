@@ -1,0 +1,10 @@
+mode: market
+nodes: 8
+tps: 2
+seconds: 12
+seed: release-demo
+market:
+  change: version
+  first_release_seconds: 3
+  cycle_seconds: 5
+  overlap_seconds: 1

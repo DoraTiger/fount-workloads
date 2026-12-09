@@ -1,0 +1,55 @@
+# A workload example. Times and shares are experimental settings.
+mode: catalogue
+placement: fixed
+seed: market-01
+nodes: 64
+tps: 32
+seconds: 30
+topology: {edge_count: 232, skew: 0.45}
+demand:
+  max_interests: 3
+  mean_session_seconds: 4
+  component_share: 0.25
+  standalone_share: 0.10
+quality: {mean_bp: 8200, scale_bp: 850, loading: 0.7}
+versions:
+  mean_interval_seconds: 120
+  overlap_seconds: 2
+  declared_share: 0.6
+  change_sd_bp: 500
+malicious:
+  seed: open-market/roles
+  share_bp: 0             # 100 basis points = 1% of nodes.
+  corrupt_output_bp: 8000 # Each selected node corrupts 80% of its outputs.
+  endorse_allies: true
+
+# Providers is the exact number of suppliers while a capability is active.
+# Composite providers need a neighboring dependency. Root callers discover offers.
+services:
+  document_index:       {requires: field_extract, providers: 5}
+  record_check:         {requires: field_extract, providers: 4}
+  field_extract:        {requires: pdf_text, providers: 7}
+  printed_index:        {requires: image_text, providers: 4}
+  pdf_text:             {contract: plain_text, providers: 10}
+  image_text:           {contract: plain_text, providers: 8}
+
+  stay_quote:           {requires: converted_room_rate, providers: 5}
+  converted_room_rate:  {requires: fx_rate, providers: 7}
+  hotel_map:            {requires: nearby_hotels, providers: 4}
+  nearby_hotels:        {requires: geo_point, providers: 7}
+  fx_rate:              {providers: 12}
+  geo_point:            {providers: 12}
+
+  basket_estimate:      {requires: converted_item_price, providers: 5}
+  converted_item_price: {requires: fx_rate, providers: 7}
+  store_locator:        {requires: geo_point, providers: 4}
+  catalog_index:        {requires: field_extract, providers: 5}
+
+  media_digest:         {requires: video_card, providers: 4}
+  video_card:           {requires: video_thumbnail, providers: 5}
+  video_thumbnail:      {requires: frame_decode, contract: thumbnail, providers: 8}
+  frame_decode:         {providers: 8}
+  photo_card:           {requires: photo_thumbnail, providers: 5}
+  cover_preview:        {requires: photo_thumbnail, providers: 4}
+  photo_thumbnail:      {requires: image_decode, contract: thumbnail, providers: 8}
+  image_decode:          {providers: 9}

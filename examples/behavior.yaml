@@ -1,0 +1,7 @@
+mode: behaviors
+nodes: 64
+tps: 32
+seconds: 60
+seed: groups-00/
+market:
+  change: stable

@@ -1,0 +1,19 @@
+mode: groups
+nodes: 8
+tps: 2
+seconds: 6
+seed: group-demo
+
+groups:
+  size: 4
+  provider_sets:
+    renderer: {offsets: [0], qualities_bp: [9500]}
+    storage: {offsets: [1, 2], qualities_bp: [9000, 9200]}
+  capabilities:
+    preview: {providers: renderer, requires: image, publish_at: 0}
+    image: {providers: storage, publish_at: 0}
+  demand:
+    markets: without_own_supply
+    shuffle_every_rounds: 1
+    phases:
+      - {from_seconds: 0, target: preview}

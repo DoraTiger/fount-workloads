@@ -1,0 +1,8 @@
+topology:
+  seed: links-1
+  skew: 1
+  edge_count: 6
+malicious:
+  seed: behavior-1
+  share_bp: 4000
+  endorse_allies: true
