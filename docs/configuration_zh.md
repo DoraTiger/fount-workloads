@@ -6,7 +6,7 @@
 
 | 命令 | 输入 | 输出 |
 |---|---|---|
-| `init` | 内置的 [defaults.yaml](../defaults.yaml) | `-config`，默认 `output/config.yaml` |
+| `init` | 内置的 [defaults.yaml](../internal/config/defaults.yaml) | `-config`，默认 `output/config.yaml` |
 | `generate` | `-config` | `-workload`，默认 `output/workload.json` |
 | `events` | `-workload` | `-events`，默认 `output/input-events.jsonl` |
 | `all` | 已有配置或内置默认值 | 在缺省路径初始化缺失的配置，再生成负载和事件 |
@@ -43,7 +43,7 @@ quality:
 
 ## YAML 参数
 
-所有比例都在闭区间 [0,1] 内。下表按 [默认 YAML](../defaults.yaml) 的层次说明各项含义。
+所有比例都在闭区间 [0,1] 内。下表按 [默认 YAML](../internal/config/defaults.yaml) 的层次说明各项含义。
 
 | 配置位置 | 含义与约束 |
 |---|---|

@@ -9,10 +9,12 @@ Fount Workloads is a Go command-line tool for generating reproducible workloads 
 Build from the repository root with Go 1.25 or later. The defaults are embedded in the binary.
 
 ```sh
-go build -trimpath -o build/fount-workloads .
+make build
 ./build/fount-workloads all -dir output/demo
 ./build/fount-workloads validate -dir output/demo
 ```
+
+Without Make, run `go build -trimpath -o build/fount-workloads ./cmd/fount-workloads`. Use `make check` to check formatting, run `go vet`, and test with the race detector. `make clean` removes only the executable.
 
 The default run schedules 12,000 root requests across 1,000 agents and 100 capabilities over 60 simulated seconds. Validation prints the workload checksum and the replay digest.
 
@@ -41,7 +43,7 @@ For a smaller example, [the eight-agent configuration](examples/market.yaml) def
 
 Use `-config`, `-workload`, and `-events` to set individual file paths. The `all` command reuses an existing configuration. To replace generated files, use `-force`. Running `init -force` resets the configuration to the defaults.
 
-To try a different scale, save the following as `custom.yaml` and run `./build/fount-workloads all -config custom.yaml -dir output/network`. Omitted fields inherit the [defaults](defaults.yaml).
+To try a different scale, save the following as `custom.yaml` and run `./build/fount-workloads all -config custom.yaml -dir output/network`. Omitted fields inherit the [defaults](internal/config/defaults.yaml).
 
 ```yaml
 version: 1

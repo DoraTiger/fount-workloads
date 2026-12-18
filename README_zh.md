@@ -9,10 +9,12 @@ Fount Workloads 是用 Go 编写的命令行工具，用于生成可重复使用
 在仓库根目录使用 Go 1.25 或更高版本构建。默认配置已编入可执行文件。
 
 ```sh
-go build -trimpath -o build/fount-workloads .
+make build
 ./build/fount-workloads all -dir output/demo
 ./build/fount-workloads validate -dir output/demo
 ```
+
+没有安装 Make 时，可直接运行 `go build -trimpath -o build/fount-workloads ./cmd/fount-workloads`。运行 `make check` 可检查代码格式、执行 `go vet` 并在测试时检测数据竞争。`make clean` 只删除可执行文件。
 
 默认配置生成 1,000 个智能体和 100 种能力，在 60 秒内安排 12,000 笔根请求。校验成功后，命令行会显示负载和重放输入各自的摘要。
 
@@ -41,7 +43,7 @@ go build -trimpath -o build/fount-workloads .
 
 用 `-config`、`-workload` 和 `-events` 分别指定文件路径。`all` 会沿用已有配置。要覆盖已生成的文件，可以加 `-force`。`init -force` 会将配置重置为默认值。
 
-也可以把下面的配置保存为 `custom.yaml`，运行 `./build/fount-workloads all -config custom.yaml -dir output/network`。省略的字段沿用[默认值](defaults.yaml)。
+也可以把下面的配置保存为 `custom.yaml`，运行 `./build/fount-workloads all -config custom.yaml -dir output/network`。省略的字段沿用[默认值](internal/config/defaults.yaml)。
 
 ```yaml
 version: 1
