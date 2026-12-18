@@ -1,0 +1,11 @@
+version: 1
+name: quality-study
+seeds: {start: 0, count: 3}
+scenarios:
+  - name: reference
+  - name: stable
+    override:
+      quality: {dynamic_ratio: 0}
+matrix:
+  agents: [100, 1000]
+outputs: [analysis]

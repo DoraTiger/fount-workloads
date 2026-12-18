@@ -1,0 +1,52 @@
+version: 1
+seed: 42
+agents: 8
+duration_seconds: 8
+scale:
+  base_agents: 8
+  capabilities: 6
+  groups: 2
+  communities: 2
+workflow:
+  global_dependency_probability: 0
+  templates:
+    - group: 0
+      output: market_research
+      entry: true
+      top: true
+      inputs: [{output: price_analysis, depth: 1}, {output: forecast, depth: 0}]
+    - group: 1
+      output: procurement_review
+      entry: true
+      top: true
+      inputs: [{output: price_analysis, depth: 1, source_group: 0}, {output: risk, depth: 0}]
+    - group: 0
+      output: price_analysis
+      entry: true
+      inputs: [{output: quotes, depth: 0, source_group: 1}]
+    - {group: 0, output: forecast}
+    - {group: 1, output: risk}
+    - {group: 1, output: quotes}
+topology:
+  edges: [[0,1], [1,2], [2,3], [3,0], [0,2], [4,5], [5,6], [6,7], [7,4], [4,6], [1,5], [3,7]]
+affinity:
+  groups_per_community: 1
+  capabilities_per_community: 2
+  require_related: true
+supply:
+  agent_counts: [0,3,2,2,2,2,3,2]
+  provider_counts: [2,3,3,2,3,3]
+quality:
+  schedule:
+    - {agent: 2, scope: agent, target: 2, at_seconds: 2, shift: -2, type: temporary, duration_seconds: 3}
+demand:
+  professional_ratio: 0
+  local_ratio: 0.8
+  related_ratio: 0.2
+  requests_per_second: 1
+  activity_weights: [2,1,1,1,1,1,0,0]
+  profiles:
+    - {agent: 0, weights: [1,0,0,0,0,0]}
+  schedule:
+    - {agent: 0, at_seconds: 2, strength: 0.25, weights: [0,0,1,0,0,0]}
+    - {agent: 0, at_seconds: 5, strength: 1, weights: [0,0,1,0,0,0]}

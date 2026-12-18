@@ -1,0 +1,14 @@
+version: 1
+name: small-markets
+seeds: {start: 0, count: 3}
+scenarios:
+  - name: specialized
+    override:
+      scale: {mode: fixed, capabilities: 24, groups: 4, communities: 2, community_exponent: 0}
+      topology: {mean_degree: 10, mixing_ratio: 0.3}
+      affinity: {groups_per_community: 3, capabilities_per_community: 10, related_capabilities_per_community: 6}
+      supply: {provider_ratio: 0.75, per_provider: 5}
+matrix:
+  agents: [16, 32, 64]
+  demand.professional_ratio: [0, 0.7, 1]
+outputs: [analysis, events, deploy]

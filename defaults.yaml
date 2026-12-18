@@ -1,0 +1,68 @@
+version: 1
+seed: 42
+agents: 1000
+duration_seconds: 60
+scale:
+  base_agents: 1000
+  capabilities: 100
+  groups: 10
+  communities: 10
+  mode: combined  # combined | fixed | diversified
+workflow:
+  max_depth: 3
+  max_inputs: 2
+  entry_ratio: 0.3
+  global_dependency_probability: 0.2
+topology:
+  # mean_degree: 16   # omitted: min(16, agents/2)
+  degree_skew: 0.3
+  # mixing_ratio: 0.2 # omitted: 0 in a single community
+affinity:
+  groups_per_community: 5
+  primary_groups_per_community: 2  # 0 retains the original uniform selection
+  capabilities_per_community: 24
+  related_capabilities_per_community: 16
+  require_related: false
+supply:
+  provider_ratio: 1
+  per_provider: 10
+  specialization: 0.4
+  minimum_providers: 2
+  local_ratio: 0.8
+  related_ratio: 0.1
+ci:
+  count_weights: [0.80, 0.15, 0.05]  # 1, 2 or 3 initial CIs per agent-capability pair
+  publisher_ratio: 0.30
+  publications_per_second: 0.01
+  overlap_seconds: 10
+  residual_share: 0.60  # fraction of the capability variance specific to each CI
+  persistence: 0.50
+quality:
+  baseline: 1.5
+  dispersion: 1
+  weights: [0.2, 0.3, 0.5]
+  dynamic_ratio: 0.1
+  changes_per_second: 0.02
+  scope_weights: [0.2, 0.3, 0.5]
+  change_type: temporary
+  change_seconds: 10
+  persistence: 0.7
+demand:
+  professional_ratio: 0.7  # market-wide share of local composite roots; 0 restores Any-only requests
+  personal_scope: [8, 4, 2]  # core, related, exploration. Use [] to disable individual limits
+  requester_ratio: 1
+  arrival: fixed
+  rate_mode: per_agent
+  requests_per_second: 0.2
+  local_ratio: 0.8
+  related_ratio: 0.1
+  concentration: 4
+  persistence: 0.75
+  drift_per_second: 0
+  dynamic_ratio: 1
+  drift_strength: 1
+  within_concentration: 4
+  public_ratio: 0
+coverage:
+  target: []  # optional shares for 0, 1, 2-4, 5+ initial candidates
+  tolerance: 0.01

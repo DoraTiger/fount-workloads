@@ -1,0 +1,9 @@
+version: 1
+seed: 42
+agents: 10000
+scale:
+  mode: combined
+demand: {professional_ratio: 0}
+coverage:
+  target: [0.10, 0.20, 0.40, 0.30]
+  tolerance: 0.01

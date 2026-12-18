@@ -1,0 +1,19 @@
+version: 1
+seed: 42
+agents: 16
+duration_seconds: 20
+# All 16 agents hold all four types so the explicit schedule is seed-independent.
+scale: {mode: fixed, capabilities: 4, groups: 2, communities: 1, community_exponent: 0}
+supply: {per_provider: 4}
+ci:
+  count_weights: [1, 0, 0]
+  schedule:
+    - {agent: 2, capability: 1, at_seconds: 3, action: publish, ci_id: 2, source_ci: 1}
+    - {agent: 2, capability: 1, at_seconds: 5, action: withdraw, ci_id: 1}
+    - {agent: 2, capability: 1, at_seconds: 8, action: resume, ci_id: 1}
+    - {agent: 2, capability: 1, at_seconds: 10, action: retire, ci_id: 2}
+    - {agent: 2, capability: 1, at_seconds: 12, action: publish, ci_id: 3}
+quality:
+  schedule:
+    - {agent: 2, at_seconds: 1, scope: capability, target: 1, type: temporary, duration_seconds: 6, shift: -1}
+    - {agent: 2, at_seconds: 3, scope: ci, target: 1, ci_id: 2, type: step, shift: 1}

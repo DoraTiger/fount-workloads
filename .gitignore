@@ -1,0 +1,13 @@
+/build/
+/dist/
+/generated/
+/output/
+/fount-workloads
+/fount-workloads.exe
+*.test
+*.out
+.env
+.env.*
+!.env.example
+.DS_Store
+*.swp
